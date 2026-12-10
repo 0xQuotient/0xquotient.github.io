@@ -377,6 +377,7 @@ main { max-width: 1200px; margin-inline: auto; padding: 22px clamp(16px, 3vw, 36
 .mail { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
 .addr { padding: 13px 14px; border-radius: 10px; background: var(--well); border: 1px solid var(--line-2); font: 400 clamp(.78rem, 3.3vw, .9375rem) var(--f-mono); user-select: all; overflow-wrap: anywhere; }
 .mail .row { flex-wrap: wrap; }
+.addrrow { display: flex; gap: 8px; align-items: stretch; } .addrrow .addr { flex: 1; min-width: 0; } .addrrow .nb { height: auto; flex: none; }
 .toast { min-height: 1.4em; margin: 0; font: 400 .8125rem var(--f-mono); color: var(--cyan); }
 .snapswrap { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; border-top: 1px solid var(--line-2); }
 .snaps { display: flex; gap: 8px; }
@@ -952,9 +953,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
       </div>
       <div class="card mail">
         <span class="mono">Email</span>
-        <span class="addr" id="addr">derricklast08@<wbr>gmail.com</span>
+        <div class="addrrow">
+          <span class="addr" id="addr">derricklast08@<wbr>gmail.com</span>
+          <button class="nb" type="button" id="copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr">Copy email</span></button>
+        </div>
         <div class="row">
-          <button class="btn" type="button" id="copy"><svg class="ic sm" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy email</span></button>
           <a class="btn ghost" href="https://t.me/+vVQ3aZlj93I0NjMx" target="_blank" rel="noopener noreferrer">Join Dead Network <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
         <p class="toast" id="toast" aria-live="polite"></p>
