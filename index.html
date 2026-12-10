@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rCx70u4c7sEazyMjTAVlRIGzOesuDwpf8vz/bFbvknE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QRtYxNEdALfB7sRRxkXDccX/rCr+xkeurwo4+x/PkiI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Derrick J. Last Jr</title>
@@ -246,8 +246,6 @@ main { max-width: 1200px; margin-inline: auto; padding: 22px clamp(16px, 3vw, 36
 
 /* projects */
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.duo.feat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 1079px) { .duo.feat { grid-template-columns: repeat(2, minmax(0, 1fr)); } .duo.feat > :last-child { grid-column: 1 / -1; } }
 .ncard { display: flex; flex-direction: column; overflow: hidden; }
 .cover { position: relative; height: 140px; overflow: hidden; border-bottom: 1px solid var(--line); }
 .cover::before, .pcover::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -281,6 +279,7 @@ main { max-width: 1200px; margin-inline: auto; padding: 22px clamp(16px, 3vw, 36
 .carousel::-webkit-scrollbar { display: none; }
 .carousel:focus-visible { outline-offset: -2px; border-radius: 12px; }
 .pub { flex: 0 0 calc((100% - 32px) / 2.4); display: flex; flex-direction: column; overflow: hidden; scroll-snap-align: start; transition: border-color .15s ease; }
+.carousel > .ncard { flex: 0 0 calc((100% - 32px) / 2.4); scroll-snap-align: start; }
 .pcover { position: relative; display: flex; align-items: flex-end; justify-content: flex-end; gap: 8px; height: 112px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .pcover span { position: relative; z-index: 2; padding: 3px 8px; border-radius: 6px; background: rgba(8, 7, 12, .72); color: var(--soft); }
 .pbody { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 18px 20px 20px; }
@@ -433,9 +432,9 @@ main { max-width: 1200px; margin-inline: auto; padding: 22px clamp(16px, 3vw, 36
   .pathwrap { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
-  .hero, .bh, .panel, .duo, .duo.feat, .hi { grid-template-columns: minmax(0, 1fr); }
+  .hero, .bh, .panel, .duo, .hi { grid-template-columns: minmax(0, 1fr); }
   .idcard { width: min(100%, 340px); }  .rabbit { grid-template-columns: minmax(0, 1fr); }
-  .pub { flex-basis: 84%; }
+  .pub, .carousel > .ncard { flex-basis: 84%; }
   .links { grid-template-columns: minmax(0, 1fr); }
   .path { --amp: .45; }
   .flow { padding: 20px; }
@@ -492,8 +491,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
 .hi { background-image: url(art/hero-t.png), radial-gradient(60% 90% at 0 0, rgba(79, 213, 222, .08), transparent 60%), radial-gradient(50% 80% at 100% 100%, rgba(224, 92, 158, .08), transparent 60%);
   background-position: left top, 0 0, 0 0; background-size: min(720px, 62%) auto, auto, auto; background-repeat: no-repeat; image-rendering: pixelated; }
 @media (max-width: 760px) { .bg { background-size: 0 0, 0 0, auto, auto, auto; } }
-.cover.hh, .cover.wh, .cover.ps { background: #0b0912 url(art/c-hh.png) 100% 50% / auto 100% no-repeat; image-rendering: pixelated; }
-.cover.wh { background-image: url(art/c-wh.png); } .cover.ps { background-image: url(art/c-ps.png); }
+.cover.hh, .cover.wh, .cover.ps, .cover.dn { background: #0b0912 url(art/c-hh.png) 100% 50% / auto 100% no-repeat; image-rendering: pixelated; }
+.cover.wh { background-image: url(art/c-wh.png); } .cover.ps { background-image: url(art/c-ps.png); } .cover.dn { background-image: url(art/c-dn.png); }
 .cover.hh::after { left: calc(100% - 80px); top: 50%; background: conic-gradient(from 20deg, transparent 0deg 300deg, rgba(120, 255, 170, .22) 360deg); }
 .cover.ps::after { display: none; }
 .wm { opacity: .2; -webkit-mask: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 4px; mask: radial-gradient(circle, #000 1.1px, transparent 1.5px) 0 0 / 4px 4px; }
@@ -639,7 +638,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
         <div>
           <div class="chips"><span class="chip">Social engineering</span><span class="chip">Networks</span><span class="chip">Web security</span><span class="chip">Linux</span><span class="chip">Virtualization</span><span class="chip">HackTheBox</span></div>
           <div class="proofs">
-            <a class="proof" href="#builds"><span><b>Projects</b><small>Hellhound, WhoHacker, Pond, and labs</small></span><svg class="ic sm" aria-hidden="true"><use href="#i-right"/></svg></a>
+            <a class="proof" href="#builds"><span><b>Projects</b><small>Hellhound, WhoHacker, Pond, Dead Network, and labs</small></span><svg class="ic sm" aria-hidden="true"><use href="#i-right"/></svg></a>
             <a class="proof" href="#lab"><span><b>Lab</b><small>Laptops, VMs, and phones</small></span><svg class="ic sm" aria-hidden="true"><use href="#i-right"/></svg></a>
           </div>
         </div>
@@ -710,9 +709,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
     <section class="board" id="builds" aria-labelledby="builds-h">
       <div class="bh">
         <h2 class="h2" id="builds-h">What I Built</h2>
+        <div class="ctrls">
+          <button class="nb" type="button" id="b-prev" aria-label="Previous projects" aria-controls="b-track"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button class="nb" type="button" id="b-next" aria-label="Next projects" aria-controls="b-track"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
       </div>
-      <div class="duo feat">
-        <article class="card ncard lift spot rv" style="--c: var(--cyan)">
+      <div class="carousel" id="b-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects">
+        <article class="card ncard lift spot" style="--c: var(--cyan)">
           <div class="cover hh" aria-hidden="true"></div>
           <div class="nicon"><svg class="ic" aria-hidden="true"><use href="#i-radar"/></svg></div>
           <div class="nbody">
@@ -724,7 +727,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
             </div>
           </div>
         </article>
-        <article class="card ncard lift spot rv" style="--c: var(--violet)">
+        <article class="card ncard lift spot" style="--c: var(--violet)">
           <div class="cover wh" aria-hidden="true"></div>
           <div class="nicon"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></div>
           <div class="nbody">
@@ -736,7 +739,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
             </div>
           </div>
         </article>
-        <article class="card ncard lift spot rv" style="--c: var(--pink)">
+        <article class="card ncard lift spot" style="--c: var(--pink)">
           <div class="cover ps" aria-hidden="true"></div>
           <div class="nicon"><svg class="ic" aria-hidden="true"><use href="#i-hook"/></svg></div>
           <div class="nbody">
@@ -748,16 +751,29 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
             </div>
           </div>
         </article>
+        <article class="card ncard lift spot" style="--c: var(--blue)">
+          <div class="cover dn" aria-hidden="true"></div>
+          <div class="nicon"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div>
+          <div class="nbody">
+            <h3 class="disp">Dead Network</h3>
+            <p class="ndesc">A Telegram network for hacking, cybersecurity and tech news. My bot checks 62 feeds every 30 seconds and posts stories as they break, adding later coverage to the first post instead of reposting. Most stories wait until more than one outlet reports them, and each post shows what kind of source it came from.</p>
+            <div class="nlinks">
+              <a class="btn sm" href="https://github.com/0xQuotient/dead_network_feed" target="_blank" rel="noopener noreferrer">GitHub <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a class="btn sm ghost" href="https://paragraph.com/@derrickjr/dead-network-project" target="_blank" rel="noopener noreferrer">Write-up <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+          </div>
+        </article>
       </div>
+      <div class="dots" id="b-dots" role="group" aria-label="Choose a project"></div>
       <div class="sub" id="labs">
         <h3>Labs</h3>
       </div>
       <ul class="links one rv">
-        <li><a class="lk" href="https://paragraph.com/@derrickjr/analyzing-an-http-server-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span><b>Analyzing An HTTP Server Lab</b><small>Ran an Apache server on an Ubuntu VM, then inspected its requests in Burp Suite from Kali and watched the traffic in Wireshark.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-        <li><a class="lk" href="https://paragraph.com/@derrickjr/jailbreaking-an-iphone-6s-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Jailbreaking An iPhone 6s Lab</b><small>Researched and ran a palera1n rootless jailbreak on an old iPhone 6s from Linux, including bypassing the MDM screen and getting into DFU mode.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-        <li><a class="lk" href="https://paragraph.com/@derrickjr/network-deployment-and-analysis-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg><span><b>Network Deployment and Analysis Lab</b><small>Set up IPv4 by hand, linked two devices over ethernet, and analyzed a malicious packet in Wireshark.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-        <li><a class="lk" href="https://paragraph.com/@derrickjr/web-server-offensive-security-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-term"/></svg><span><b>Web Server Offensive Security Lab</b><small>Hosted DVWA on an Ubuntu VM and attacked it with SQL injection and cross-site scripting.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-        <li><a class="lk" href="https://paragraph.com/@derrickjr/phishing-campaign-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-hook"/></svg><span><b>Phishing Campaign Lab</b><small>Ran a phishing campaign on myself with GoPhish and MailHog in Kali, then analyzed the emails in Hellhound.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a class="lk" href="https://paragraph.com/@derrickjr/analyzing-an-http-server-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span><b>Analyzing An HTTP Server</b><small>Ran an Apache server on an Ubuntu VM, then inspected its requests in Burp Suite from Kali and watched the traffic in Wireshark.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a class="lk" href="https://paragraph.com/@derrickjr/jailbreaking-an-iphone-6s-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Jailbreaking An iPhone 6s</b><small>Researched and ran a palera1n rootless jailbreak on an old iPhone 6s from Linux, including bypassing the MDM screen and getting into DFU mode.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a class="lk" href="https://paragraph.com/@derrickjr/network-deployment-and-analysis-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg><span><b>Network Deployment &amp; Analysis</b><small>Set up IPv4 by hand, linked two devices over ethernet, and analyzed a malicious packet in Wireshark.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a class="lk" href="https://paragraph.com/@derrickjr/web-server-offensive-security-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-term"/></svg><span><b>Web Server Offensive Security</b><small>Hosted DVWA on an Ubuntu VM and attacked it with SQL injection and cross-site scripting.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a class="lk" href="https://paragraph.com/@derrickjr/phishing-campaign-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-hook"/></svg><span><b>Phishing Campaign</b><small>Ran a phishing campaign on myself with GoPhish and MailHog in Kali, then analyzed the emails in Hellhound.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
       </ul>
     </section>
 
@@ -1031,10 +1047,10 @@ if (window.top !== window.self) { document.documentElement.textContent = ""; thr
   fontsReady.then(function () { place(active); });
   onScroll();
 
-  /* Writing carousel */
-  (function () {
-    var track = $("#w-track"), prev = $("#w-prev"), next = $("#w-next"), dotsWrap = $("#w-dots");
-    var slides = $$(".pub", track);
+  /* Carousels: projects and posts */
+  function carousel(id, cards, noun) {
+    var track = $("#" + id + "-track"), prev = $("#" + id + "-prev"), next = $("#" + id + "-next"), dotsWrap = $("#" + id + "-dots");
+    var slides = $$(cards, track);
     slides.forEach(function (s, i) { s.setAttribute("aria-label", (i + 1) + " of " + slides.length + ": " + $("h3", s).textContent); });
     var stops = [], dots = [];
     function go(x) { track.scrollTo({ left: x, behavior: reduce ? "auto" : "smooth" }); }
@@ -1050,7 +1066,7 @@ if (window.top !== window.self) { document.documentElement.textContent = ""; thr
       dots = stops.map(function (x, i) {
         var d = document.createElement("button");
         d.type = "button"; d.className = "dot";
-        d.setAttribute("aria-label", "Go to posts page " + (i + 1));
+        d.setAttribute("aria-label", "Go to " + noun + " page " + (i + 1));
         d.addEventListener("click", function () { go(stops[i]); });
         dotsWrap.appendChild(d);
         return d;
@@ -1073,7 +1089,9 @@ if (window.top !== window.self) { document.documentElement.textContent = ""; thr
     track.addEventListener("scroll", onFrame(update), { passive: true });
     addEventListener("resize", onFrame(update));
     update();
-  })();
+  }
+  carousel("b", ".ncard", "projects");
+  carousel("w", ".pub", "posts");
 
   /* Path: a line through the nodes, solid up to "I'm here", dotted after */
   (function () {
