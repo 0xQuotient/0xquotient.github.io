@@ -380,8 +380,10 @@ main { max-width: 1200px; margin-inline: auto; padding: 22px clamp(16px, 3vw, 36
 .addrrow { display: flex; gap: 8px; align-items: stretch; } .addrrow .addr { flex: 1; min-width: 0; } .addrrow .nb { height: auto; flex: none; }
 .toast { min-height: 1.4em; margin: 0; font: 400 .8125rem var(--f-mono); color: var(--cyan); }
 .snapswrap { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; border-top: 1px solid var(--line-2); }
-.snaps { display: flex; gap: 8px; }
-.snaps a { display: block; width: 72px; height: 72px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-2); background: var(--well); flex: none; }
+.snaps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.snaps .join { margin-left: auto; }
+.toast:empty { display: none; }
+.snaps a:not(.join) { display: block; width: 72px; height: 72px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-2); background: var(--well); flex: none; }
 .snaps img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: grayscale(.55) brightness(.82) contrast(1.05); transition: filter .25s ease; }
 .snaps a:hover img { filter: grayscale(.25) brightness(.92) contrast(1.05); }
 
@@ -436,6 +438,7 @@ main { max-width: 1200px; margin-inline: auto; padding: 22px clamp(16px, 3vw, 36
   .hero, .bh, .panel, .duo, .hi { grid-template-columns: minmax(0, 1fr); }
   .idcard { width: min(100%, 340px); }  .rabbit { grid-template-columns: minmax(0, 1fr); }
   .pub, .carousel > .ncard { flex-basis: 84%; }
+  .snaps .join { margin-left: 0; }
   .links { grid-template-columns: minmax(0, 1fr); }
   .path { --amp: .45; }
   .flow { padding: 20px; }
@@ -957,15 +960,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
           <span class="addr" id="addr">derricklast08@<wbr>gmail.com</span>
           <button class="nb" type="button" id="copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr">Copy email</span></button>
         </div>
-        <div class="row">
-          <a class="btn ghost" href="https://t.me/+vVQ3aZlj93I0NjMx" target="_blank" rel="noopener noreferrer">Join Dead Network <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
-        </div>
         <p class="toast" id="toast" aria-live="polite"></p>
         <div class="snapswrap">
           <span class="mono">Elsewhere</span>
           <div class="snaps">
             <a href="https://instagram.com/0xquotient" target="_blank" rel="noopener noreferrer" aria-label="More on Instagram"><img src="snap-1.jpg" alt="" loading="lazy" decoding="async"></a>
             <a href="https://profile.hackthebox.com/profile/019f0fe5-9d99-7357-a47d-2c9e40c68862" target="_blank" rel="noopener noreferrer" aria-label="My Hack The Box profile"><img src="snap-2.jpg" alt="" loading="lazy" decoding="async"></a>
+            <a class="btn ghost join" href="https://t.me/+vVQ3aZlj93I0NjMx" target="_blank" rel="noopener noreferrer">Join Dead Network <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
           </div>
         </div>
       </div>
