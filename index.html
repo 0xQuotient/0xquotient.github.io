@@ -240,6 +240,15 @@ main { max-width: 1200px; margin-inline: auto; padding: 22px clamp(16px, 3vw, 36
 .rb h3 { margin: 6px 0 0; font-size: 1.25rem; line-height: 1.15; }
 .rb .read { padding-top: 6px; }
 .rb p { margin: 0; color: var(--soft); font-size: .9375rem; line-height: 1.55; }
+.conn { margin-top: 26px; padding: 0 18px; }
+.conn summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
+.conn summary::-webkit-details-marker { display: none; }
+.conn summary::after { content: "+"; margin-left: auto; color: var(--muted); font: 500 1rem var(--f-mono); }
+.conn[open] summary::after { content: "\2212"; }
+.conn .cbody { padding: 2px 0 16px; }
+.conn p { margin: 0 0 8px; color: var(--soft); font-size: .8125rem; line-height: 1.5; }
+.conn p b { color: var(--fg); font: 500 .75rem var(--f-mono); letter-spacing: .04em; margin-right: 6px; }
+.conn p:last-child { margin: 10px 0 0; color: var(--muted); }
 .pos { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; color: var(--soft); font-size: .9375rem; }
 .pos li { position: relative; padding-left: 18px; }
 .pos li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1.5px; background: var(--cyan); }
@@ -678,6 +687,16 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
         </div>
         <svg class="wm" aria-hidden="true"><use href="#i-wave"/></svg>
       </div>
+
+      <details class="card conn">
+        <summary><span class="mono">How it all connects</span></summary>
+        <div class="cbody">
+          <p><b>2018-2019</b>Experimenting with inspect element, Google Workspace permissions, and Minecraft servers and files.</p>
+          <p><b>2020-2023</b>Full-time FL Studio hobbyist, learning system files, ports, cables, and configs along the way.</p>
+          <p><b>2024-Present</b>Focus on social engineering and cybersecurity, where psychology and tech meet.</p>
+          <p>Different phase each time, but I've always been learning by taking technology apart and seeing how it works.</p>
+        </div>
+      </details>
 
       <div class="also">
         <div class="also-h"><span class="mono">Also interested in</span></div>
