@@ -368,6 +368,7 @@ main { max-width: 1200px; margin-inline: auto; padding: 22px clamp(16px, 3vw, 36
 /* links */
 .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; overflow: hidden; border-radius: 11px; background: var(--line); border: 1px solid var(--line); }
 .links.one { grid-template-columns: minmax(0, 1fr); }
+.links.scroll { max-height: 420px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .links li { display: flex; min-width: 0; background: var(--card); }
 .lk { flex: 1; display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 80px; padding: 16px 20px; transition: background-color .15s ease; }
 .lk > .ic { color: var(--muted); transition: color .15s ease; }
@@ -791,7 +792,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
       <div class="sub" id="labs">
         <h3>Labs</h3>
       </div>
-      <ul class="links one rv">
+      <ul class="links one scroll rv" tabindex="0" aria-label="Labs">
         <li><a class="lk" href="https://paragraph.com/@derrickjr/analyzing-an-http-server-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><span><b>Analyzing An HTTP Server</b><small>Ran an Apache server on an Ubuntu VM, then inspected its requests in Burp Suite from Kali and watched the traffic in Wireshark.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
         <li><a class="lk" href="https://paragraph.com/@derrickjr/jailbreaking-an-iphone-6s-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Jailbreaking An iPhone 6s</b><small>Researched and ran a palera1n rootless jailbreak on an old iPhone 6s from Linux, including bypassing the MDM screen and getting into DFU mode.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
         <li><a class="lk" href="https://paragraph.com/@derrickjr/network-deployment-and-analysis-lab" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg><span><b>Network Deployment &amp; Analysis</b><small>Set up IPv4 by hand, linked two devices over ethernet, and analyzed a malicious packet in Wireshark.</small></span><svg class="ic sm go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
