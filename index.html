@@ -549,7 +549,6 @@ main { max-width: 1160px; padding-top: 0; gap: 0; }
 .hi { background: none; }
 .bh { border: 0; padding: 0; margin-bottom: clamp(28px, 4vw, 44px); }
 .h2 { font-size: clamp(2.125rem, 4.6vw, 3.25rem); letter-spacing: -.015em; }
-.bh .h2, .hi .h2, .name span:first-child { animation: none; }
 .sub { margin-top: clamp(52px, 6vw, 80px); padding-top: 0; border: 0; }
 .sub h3 { font-size: 1.75rem; }
 .mono { color: var(--muted); letter-spacing: .02em; text-transform: none; font-family: var(--f-body); font-size: .875rem; }
@@ -612,7 +611,7 @@ main { max-width: 1160px; padding-top: 0; gap: 0; }
 .toast { font-family: var(--f-body); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .step.now .node::before, .pub:hover .pcover::after, .ncard:hover .cover { animation: none; }
+  .step.now .node::before { animation: none; }
 }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover, .cta .btn:hover, .nb:hover:not(:disabled), .tab:not([aria-selected="true"]):hover { transform: none; }
