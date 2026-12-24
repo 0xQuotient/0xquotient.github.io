@@ -536,8 +536,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
 .hero > .stars { background: none; }
 /* one wave field: it runs down both edges and, on the first screen, bends across the bottom */
 .bg, body::before { background: url(art/field-l.png) left bottom / 1280px auto no-repeat, url(art/field-r.png) right bottom / 840px auto no-repeat; image-rendering: pixelated; }
-.bg { opacity: .26; --e: max(60px, 50vw - 560px);
-  --m: linear-gradient(90deg, #000 calc(var(--e) * .4), transparent calc(var(--e) * 1.15), transparent calc(100% - var(--e) * 1.15), #000 calc(100% - var(--e) * .4)); -webkit-mask: var(--m); mask: var(--m); }
+.bg { opacity: .3; --e: max(60px, 50vw - 560px);
+  --m: linear-gradient(90deg, rgba(0,0,0,1.000) calc(var(--e) * 0.000), rgba(0,0,0,0.957) calc(var(--e) * 0.163), rgba(0,0,0,0.844) calc(var(--e) * 0.325), rgba(0,0,0,0.684) calc(var(--e) * 0.488), rgba(0,0,0,0.500) calc(var(--e) * 0.650), rgba(0,0,0,0.316) calc(var(--e) * 0.812), rgba(0,0,0,0.156) calc(var(--e) * 0.975), rgba(0,0,0,0.043) calc(var(--e) * 1.137), rgba(0,0,0,0.000) calc(var(--e) * 1.300), rgba(0,0,0,0.000) calc(100% - var(--e) * 1.300), rgba(0,0,0,0.043) calc(100% - var(--e) * 1.137), rgba(0,0,0,0.156) calc(100% - var(--e) * 0.975), rgba(0,0,0,0.316) calc(100% - var(--e) * 0.812), rgba(0,0,0,0.500) calc(100% - var(--e) * 0.650), rgba(0,0,0,0.684) calc(100% - var(--e) * 0.488), rgba(0,0,0,0.844) calc(100% - var(--e) * 0.325), rgba(0,0,0,0.957) calc(100% - var(--e) * 0.163), rgba(0,0,0,1.000) calc(100% - var(--e) * 0.000)); -webkit-mask: var(--m); mask: var(--m); }
 body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; }
 @supports (animation-timeline: scroll()) {
   body::before { opacity: var(--flow, .3); animation: ebb linear both; animation-timeline: scroll(); animation-range: 0 60vh; }
