@@ -539,12 +539,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
   --e: max(60px, 50vw - 560px); -webkit-mask: linear-gradient(90deg, #000 calc(var(--e) * .55), transparent calc(var(--e) * 1.1), transparent calc(100% - var(--e) * 1.1), #000 calc(100% - var(--e) * .55)); mask: linear-gradient(90deg, #000 calc(var(--e) * .55), transparent calc(var(--e) * 1.1), transparent calc(100% - var(--e) * 1.1), #000 calc(100% - var(--e) * .55)); }
 @media (max-width: 760px) { .bg { background-size: 0 0; } }
 .hero { overflow: visible; }
-.hero > .stars::before { left: calc(50% - 50vw); width: min(1100px, 80vw); opacity: .34; -webkit-mask: linear-gradient(70deg, #000 10%, transparent 80%); mask: linear-gradient(70deg, #000 10%, transparent 80%); }
+.hero > .stars::before { left: calc(50% - 50vw); width: min(1100px, 80vw); opacity: .34; -webkit-mask: linear-gradient(70deg, #000 10%, transparent 80%), linear-gradient(#000 45%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(70deg, #000 10%, transparent 80%), linear-gradient(#000 45%, transparent); mask-composite: intersect; }
 .name span:first-child { margin-left: -.05em; }
 
 /* sections sit on the page; space separates them, not boxes */
 main { max-width: 1160px; padding-top: 0; gap: 0; }
-.board { padding: clamp(64px, 9vw, 120px) 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+.board { padding: clamp(64px, 9vw, 120px) 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.sub { border-top: 0; padding-top: 0; margin-top: 72px; }
 .hero { padding: clamp(56px, 7vw, 96px) 0; border-top: 0; background: none; }
 .hi { background: none; }
 .bh { border: 0; padding: 0; margin-bottom: clamp(28px, 4vw, 44px); }
@@ -750,7 +751,7 @@ main { max-width: 1160px; padding-top: 0; gap: 0; }
         <div>
           <div class="chips"><span class="chip">Social engineering</span><span class="chip">Networks</span><span class="chip">Web security</span><span class="chip">Linux</span><span class="chip">Virtualization</span><span class="chip">HackTheBox</span></div>
           <div class="proofs">
-            <a class="proof" href="#builds"><span><b>Projects</b><small>Hellhound, WhoHacker, Pond, Dead Network, and labs</small></span><svg class="ic sm" aria-hidden="true"><use href="#i-right"/></svg></a>
+            <a class="proof" href="#builds"><span><b>Projects</b><small>Hellhound, Dead Network, Pond, WhoHacker, and labs</small></span><svg class="ic sm" aria-hidden="true"><use href="#i-right"/></svg></a>
             <a class="proof" href="#lab"><span><b>Lab</b><small>Laptops, VMs, and phones</small></span><svg class="ic sm" aria-hidden="true"><use href="#i-right"/></svg></a>
           </div>
         </div>
@@ -849,15 +850,15 @@ main { max-width: 1160px; padding-top: 0; gap: 0; }
             </div>
           </div>
         </article>
-        <article class="card ncard lift spot" style="--c: var(--violet)">
-          <div class="cover wh" aria-hidden="true"></div>
-          <div class="nicon"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></div>
+        <article class="card ncard lift spot" style="--c: var(--blue)">
+          <div class="cover dn" aria-hidden="true"></div>
+          <div class="nicon"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div>
           <div class="nbody">
-            <h3 class="disp">WhoHacker</h3>
-            <p class="ndesc">A quiz that tags your hacking specialization as an Archetype (where you hack) and a Style (how you hack), like Web Operator. Built on my posts Offensive Security Archetypes and Technical Hacking is Social. The advanced level also shows where your skills are concentrated.</p>
+            <h3 class="disp">Dead Network</h3>
+            <p class="ndesc">A Telegram network for hacking, cybersecurity and tech news. My bot posts stories as they break and folds other outlets' coverage into the first post.</p>
             <div class="nlinks">
-              <a class="btn sm" href="https://github.com/0xQuotient/WhoHacker" target="_blank" rel="noopener noreferrer">GitHub <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
-              <a class="btn sm ghost" href="https://paragraph.com/@derrickjr/whohacker" target="_blank" rel="noopener noreferrer">Write-up <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a class="btn sm" href="https://github.com/0xQuotient/dead_network_feed" target="_blank" rel="noopener noreferrer">GitHub <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a class="btn sm ghost" href="https://paragraph.com/@derrickjr/dead-network-project" target="_blank" rel="noopener noreferrer">Write-up <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
             </div>
           </div>
         </article>
@@ -873,15 +874,15 @@ main { max-width: 1160px; padding-top: 0; gap: 0; }
             </div>
           </div>
         </article>
-        <article class="card ncard lift spot" style="--c: var(--blue)">
-          <div class="cover dn" aria-hidden="true"></div>
-          <div class="nicon"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div>
+        <article class="card ncard lift spot" style="--c: var(--violet)">
+          <div class="cover wh" aria-hidden="true"></div>
+          <div class="nicon"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></div>
           <div class="nbody">
-            <h3 class="disp">Dead Network</h3>
-            <p class="ndesc">A Telegram network for hacking, cybersecurity and tech news. My bot posts stories as they break and folds other outlets' coverage into the first post.</p>
+            <h3 class="disp">WhoHacker</h3>
+            <p class="ndesc">A quiz that tags your hacking specialization as an Archetype (where you hack) and a Style (how you hack), like Web Operator. Built on my posts Offensive Security Archetypes and Technical Hacking is Social. The advanced level also shows where your skills are concentrated.</p>
             <div class="nlinks">
-              <a class="btn sm" href="https://github.com/0xQuotient/dead_network_feed" target="_blank" rel="noopener noreferrer">GitHub <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
-              <a class="btn sm ghost" href="https://paragraph.com/@derrickjr/dead-network-project" target="_blank" rel="noopener noreferrer">Write-up <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a class="btn sm" href="https://github.com/0xQuotient/WhoHacker" target="_blank" rel="noopener noreferrer">GitHub <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a class="btn sm ghost" href="https://paragraph.com/@derrickjr/whohacker" target="_blank" rel="noopener noreferrer">Write-up <svg class="ic sm" aria-hidden="true"><use href="#i-out"/></svg></a>
             </div>
           </div>
         </article>
