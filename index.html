@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://0xquotient.github.io/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Derrick J. Last Jr — psychology B.S. student and hobbyist hacker who reads markets and loves music.">
+  <meta property="og:image:alt" content="Derrick J. Last Jr. I play the attacker. I study how systems are built to keep information safe, and how an attacker thinks their way around them.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Derrick J. Last Jr">
   <meta name="twitter:description" content="I play the attacker. Psychology B.S. student learning how to break computers. What I built, what I write, my setup, and how I work.">
@@ -525,6 +525,104 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
       80%, 100% { text-shadow: none; transform: none; clip-path: none; } }
   }
 }
+/* Quiet layer: open sections, one surface, one accent. The dithered art is the only decoration. */
+:root {
+  --bg: #08080a; --board: #08080a; --card: #121214; --card-2: #1a1a1d; --well: #0d0d0f;
+  --line: rgba(255, 255, 255, .07); --line-2: rgba(255, 255, 255, .1); --line-3: rgba(255, 255, 255, .2);
+  --fg: #f5f5f7; --soft: #b9b9c0; --muted: #8b8b94; --ink: #08080a;
+}
+.bg::before, .bg::after, .vig, body::after, .nebula, .hero > .stars::after, .board::before, .board::after, .card::after,
+.cover::before, .pcover::before, .cover.hh::after, .wm { display: none !important; }
+.hero > .stars { background: none; }
+/* the wavy pixels stay, on their own, fading out before they reach the text */
+.bg { background: url(art/side-l.png) left top / 280px auto no-repeat, url(art/side-r.png) right top / 280px auto no-repeat; opacity: 1;
+  --e: max(60px, 50vw - 560px); -webkit-mask: linear-gradient(90deg, #000 calc(var(--e) * .55), transparent calc(var(--e) * 1.1), transparent calc(100% - var(--e) * 1.1), #000 calc(100% - var(--e) * .55)); mask: linear-gradient(90deg, #000 calc(var(--e) * .55), transparent calc(var(--e) * 1.1), transparent calc(100% - var(--e) * 1.1), #000 calc(100% - var(--e) * .55)); }
+@media (max-width: 760px) { .bg { background-size: 0 0; } }
+.hero { overflow: visible; }
+.hero > .stars::before { left: calc(50% - 50vw); width: min(1100px, 80vw); opacity: .34; -webkit-mask: linear-gradient(70deg, #000 10%, transparent 80%); mask: linear-gradient(70deg, #000 10%, transparent 80%); }
+.name span:first-child { margin-left: -.05em; }
+
+/* sections sit on the page; space separates them, not boxes */
+main { max-width: 1160px; padding-top: 0; gap: 0; }
+.board { padding: clamp(64px, 9vw, 120px) 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+.hero { padding: clamp(56px, 7vw, 96px) 0; border-top: 0; background: none; }
+.hi { background: none; }
+.bh { border: 0; padding: 0; margin-bottom: clamp(28px, 4vw, 44px); }
+.h2 { font-size: clamp(2.125rem, 4.6vw, 3.25rem); letter-spacing: -.015em; }
+.bh .h2, .hi .h2, .name span:first-child { animation: none; }
+.sub { margin-top: clamp(52px, 6vw, 80px); padding-top: 0; border: 0; }
+.sub h3 { font-size: 1.75rem; }
+.mono { color: var(--muted); letter-spacing: .02em; text-transform: none; font-family: var(--f-body); font-size: .875rem; }
+
+/* one kind of surface */
+.card, .links { border: 0; box-shadow: none; border-radius: 18px; }
+.card { background: var(--card); }
+.links li { background: var(--card); }
+.panel { background: var(--card); padding: clamp(26px, 4vw, 48px); }
+.glyph { width: auto; height: auto; place-items: start; background: none; border: 0; color: var(--muted); }
+.nav-in { border-radius: 999px; padding: 4px; background: rgba(18, 18, 20, .72); border-color: var(--line); box-shadow: none; }
+.nav .me, .nav .me img, .nav a.sec, .ind { border-radius: 999px; }
+.nav a.sec { font-size: .875rem; }
+.ind { top: 4px; box-shadow: none; } .ind::after, .prog { display: none; }
+
+/* hero type and buttons */
+.name { font-size: clamp(3.5rem, 9.6vw, 7.25rem); letter-spacing: -.025em; }
+.name span { -webkit-mask: none; mask: none; }
+.name .rest { font-size: .3em; letter-spacing: .01em; }
+.hook { margin-top: 32px; }
+.lede { max-width: 38ch; color: var(--soft); }
+.btn, .cta .btn { border-radius: 999px; }
+.cta { margin-top: 36px; }
+.cta .btn { min-height: 50px; padding: 0 24px; font-size: 1rem; }
+.cta .btn:not(.ghost) { border-color: transparent; box-shadow: none; }
+.cta .btn.ghost { border: 1px solid var(--line-3); color: var(--fg); background: none; box-shadow: none; }
+.cta .btn:active { transform: scale(.97); box-shadow: none; }
+.btn.sm, .btn.sm.ghost { min-height: 44px; padding: 0 16px; border-color: transparent; background: var(--card-2); color: var(--fg); box-shadow: none; }
+.btn.sm.ghost { background: none; border-color: var(--line-2); }
+.nb { border-radius: 999px; border-color: transparent; background: var(--card); }
+.idcard .photo { border: 0; border-radius: 22px; box-shadow: none; }
+.idtags span { background: none; border: 0; padding: 0 6px; color: var(--muted); font: 400 .875rem var(--f-body); letter-spacing: 0; }
+
+/* interests */
+.tabs { border: 0; border-radius: 16px; background: var(--card); }
+.tab { border-radius: 12px; }
+.tab[aria-selected="true"] { border-color: transparent; background: var(--card-2); }
+.chip { border: 0; border-radius: 999px; background: var(--card-2); }
+.rb { padding: 28px; }
+
+/* projects and writing */
+.cover, .pcover { border: 0; }
+.cover { height: 180px; } .pcover { height: 148px; }
+.nicon { display: none; }
+.nbody { padding: 24px 26px 26px; }
+.nbody h3 { font-size: 1.625rem; }
+.pcover span { background: rgba(8, 8, 10, .78); font-size: .8125rem; }
+.read { color: var(--fg); }
+
+/* setup and path */
+.vm, .hw, .host { border: 0; border-radius: 10px; }
+.vm, .stage { background: var(--card-2); }
+.host { background: color-mix(in oklab, var(--cyan) 14%, var(--card-2)); }
+.flow { padding: 0; background: none; border-radius: 0; }
+.stage { border: 0; border-radius: 18px; padding: 28px 26px; background: var(--card); }
+.row { gap: 14px; }
+.row small { font: 400 .875rem var(--f-body); }
+.bubble { font-family: var(--f-body); font-weight: 600; text-transform: none; letter-spacing: 0; font-size: .75rem; }
+.addr { border: 0; font-family: var(--f-body); }
+.toast { font-family: var(--f-body); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .step.now .node::before, .pub:hover .pcover::after, .ncard:hover .cover { animation: none; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover, .cta .btn:hover, .nb:hover:not(:disabled), .tab:not([aria-selected="true"]):hover { transform: none; }
+  .btn.sm:hover { background: #242428; }
+  .cta .btn.ghost:hover { background: var(--card-2); border-color: var(--line-3); }
+  .lift:hover { transform: none; box-shadow: none; }
+  .ncard.lift:hover, .pub.lift:hover, a.lk:hover { background: #161619; }
+  .spot:hover::after { opacity: 0; }
+}
+@media (max-width: 760px) { .cover { height: 150px; } .pcover { height: 128px; } .rb { padding: 24px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
@@ -615,7 +713,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
             <img id="idphoto-img" src="derrick.jpg" alt="Me in my room, lit by LED strips, in front of a tapestry" width="720" height="900" fetchpriority="high">
           </picture>
         </button>
-        <figcaption class="idtags"><span>Boston, MA</span><span>Born 2006</span></figcaption>
         <div class="dots idphoto-dots" id="id-dots" role="group" aria-label="Choose a photo"></div>
       </figure>
     </header>
