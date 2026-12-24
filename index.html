@@ -534,12 +534,18 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-eve
 .bg::before, .bg::after, .vig, body::after, .nebula, .hero > .stars::after, .board::before, .board::after, .card::after,
 .cover::before, .pcover::before, .cover.hh::after, .wm { display: none !important; }
 .hero > .stars { background: none; }
-/* the wavy pixels stay, on their own, fading out before they reach the text */
-.bg { background: url(art/side-l.png) left top / 280px auto no-repeat, url(art/side-r.png) right top / 280px auto no-repeat; opacity: 1;
-  --e: max(60px, 50vw - 560px); -webkit-mask: linear-gradient(90deg, #000 calc(var(--e) * .55), transparent calc(var(--e) * 1.1), transparent calc(100% - var(--e) * 1.1), #000 calc(100% - var(--e) * .55)); mask: linear-gradient(90deg, #000 calc(var(--e) * .55), transparent calc(var(--e) * 1.1), transparent calc(100% - var(--e) * 1.1), #000 calc(100% - var(--e) * .55)); }
-@media (max-width: 760px) { .bg { background-size: 0 0; } }
+/* one wave field: it runs down both edges and, on the first screen, bends across the bottom */
+.bg, body::before { background: url(art/field-l.png) left bottom / 1280px auto no-repeat, url(art/field-r.png) right bottom / 840px auto no-repeat; image-rendering: pixelated; }
+.bg { opacity: .26; --e: max(60px, 50vw - 560px);
+  --m: linear-gradient(90deg, #000 calc(var(--e) * .4), transparent calc(var(--e) * 1.15), transparent calc(100% - var(--e) * 1.15), #000 calc(100% - var(--e) * .4)); -webkit-mask: var(--m); mask: var(--m); }
+body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; }
+@supports (animation-timeline: scroll()) {
+  body::before { opacity: var(--flow, .3); animation: ebb linear both; animation-timeline: scroll(); animation-range: 0 60vh; }
+  @keyframes ebb { to { opacity: 0; } }
+}
+@media (max-width: 760px) { .bg { display: none; } body::before { --flow: .2; background-size: 1280px auto, 0 0; } }
 .hero { overflow: visible; }
-.hero > .stars::before { left: calc(50% - 50vw); width: min(1100px, 80vw); opacity: .34; -webkit-mask: linear-gradient(70deg, #000 10%, transparent 80%), linear-gradient(#000 45%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(70deg, #000 10%, transparent 80%), linear-gradient(#000 45%, transparent); mask-composite: intersect; }
+.hero > .stars { display: none; }
 .name span:first-child { margin-left: -.05em; }
 
 /* sections sit on the page; space separates them, not boxes */
