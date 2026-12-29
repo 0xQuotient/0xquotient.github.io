@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QRtYxNEdALfB7sRRxkXDccX/rCr+xkeurwo4+x/PkiI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YxGY2mvufLhDLIqy3A67tag+qXvIi9mq3VcMH0sY26U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Derrick J. Last Jr</title>
@@ -241,11 +241,13 @@ main { max-width: 1200px; margin-inline: auto; padding: 22px clamp(16px, 3vw, 36
 .rb h3 { margin: 6px 0 0; font-size: 1.25rem; line-height: 1.15; }
 .rb .read { padding-top: 6px; }
 .rb p { margin: 0; color: var(--soft); font-size: .9375rem; line-height: 1.55; }
-.conn { margin-top: 26px; padding: 0 18px; }
+.conn { margin-top: 26px; padding: 0 18px; overflow: hidden; }
 .conn summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
 .conn summary::-webkit-details-marker { display: none; }
-.conn summary::after { content: "+"; margin-left: auto; color: var(--muted); font: 500 1rem var(--f-mono); }
-.conn[open] summary::after { content: "\2212"; }
+.conn summary::after { content: ""; margin-left: auto; width: 12px; height: 12px; background: linear-gradient(var(--muted) 0 0) center / 12px 1.5px no-repeat, linear-gradient(var(--muted) 0 0) center / 1.5px 12px no-repeat; transition: background-size .3s var(--ease), transform .3s var(--ease); }
+.conn[open]:not(.closing) summary::after { background-size: 12px 1.5px, 1.5px 0; transform: rotate(180deg); }
+.conn .cbody { transition: opacity .25s ease; }
+.conn.closing .cbody { opacity: 0; }
 .conn .cbody { padding: 2px 0 16px; }
 .conn p { margin: 0 0 8px; color: var(--soft); font-size: .8125rem; line-height: 1.5; }
 .conn p b { color: var(--fg); font: 500 .75rem var(--f-mono); letter-spacing: .04em; margin-right: 6px; }
@@ -364,6 +366,11 @@ main { max-width: 1200px; margin-inline: auto; padding: 22px clamp(16px, 3vw, 36
 .pathcard h3 { margin: 0; font-size: 1.25rem; }
 .pathcard p { margin: 10px 0 0; color: var(--soft); }
 .pathcard p:first-child { margin-top: 0; }
+.say { margin: 18px 0 0; padding-left: 16px; border-left: 2px solid var(--cyan); }
+.say blockquote { margin: 0; color: var(--fg); }
+.say figcaption { margin-top: 6px; color: var(--muted); font-size: .8125rem; }
+.say a { color: inherit; text-underline-offset: 3px; }
+.photo .oldpic { position: absolute; inset: 0; }
 .pathcard .pos { margin-top: 14px; }
 
 /* links */
@@ -1050,6 +1057,10 @@ main { max-width: 1160px; padding-top: 0; gap: 0; }
         <aside class="card pathcard rv">
           <h3 class="disp">What I focus on</h3>
           <p>I am interested in red teaming and how attackers break into networks, Active Directory, Linux machines, and web servers. I work through it in homelabs and on Hack The Box and PortSwigger. Psychology comes in through social engineering. A person can be the way in, but the technical skill decides how far you get after that.</p>
+          <figure class="say">
+            <blockquote>“Social engineering has become about 75% of an average hacker’s toolkit.”</blockquote>
+            <figcaption>John McAfee, <a href="https://www.ibtimes.co.uk/john-mcafee-death-antivirus-1507388" target="_blank" rel="noopener noreferrer">IBTimes UK, 2015</a></figcaption>
+          </figure>
         </aside>
         </div>
       </div>
@@ -1106,6 +1117,31 @@ if (window.top !== window.self) { document.documentElement.textContent = ""; thr
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   function onFrame(fn) { var id = 0; return function () { if (!id) id = requestAnimationFrame(function () { id = 0; fn(); }); }; }
 
+  /* Eases an element between two heights, and can be interrupted midway */
+  var EASE = "cubic-bezier(.23, 1, .32, 1)", sizing = new WeakMap();
+  function resize(el, from, to, done) {
+    var old = sizing.get(el);
+    if (old) old.cancel();
+    if (reduce || !el.animate || from === to) { sizing.delete(el); if (done) done(); return; }
+    var a = el.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 380, easing: EASE });
+    sizing.set(el, a);
+    a.onfinish = function () { sizing.delete(el); if (done) done(); };
+  }
+
+  /* How it all connects: smooth open and close */
+  $$("details.conn").forEach(function (d) {
+    var sum = $("summary", d);
+    sum.addEventListener("click", function (e) {
+      e.preventDefault();
+      var from = d.offsetHeight, opening = !d.open || d.classList.contains("closing");
+      var old = sizing.get(d);
+      if (old) { old.cancel(); sizing.delete(d); }
+      d.classList.toggle("closing", !opening);
+      if (opening) { d.open = true; resize(d, from, d.offsetHeight); }
+      else resize(d, from, sum.offsetHeight + d.offsetHeight - d.clientHeight, function () { d.open = false; d.classList.remove("closing"); });
+    });
+  });
+
   /* Name decodes once fonts are in, so the width never jumps */
   if (!reduce) fontsReady.then(function () {
     var el = $(".name span"), fin = el.textContent, pool = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&/<>", f = 0;
@@ -1122,6 +1158,8 @@ if (window.top !== window.self) { document.documentElement.textContent = ""; thr
   /* Interest tabs (arrow keys, Home, End) */
   var tabs = $$('[role="tab"]');
   function select(tab, focus) {
+    if (tab.getAttribute("aria-selected") === "true") return;
+    var was = $('.panel:not([hidden])').offsetHeight;
     tabs.forEach(function (t) {
       var on = t === tab, p = document.getElementById(t.getAttribute("aria-controls"));
       t.setAttribute("aria-selected", on);
@@ -1129,6 +1167,9 @@ if (window.top !== window.self) { document.documentElement.textContent = ""; thr
       p.hidden = !on;
       if (on) { p.classList.remove("enter"); void p.offsetWidth; p.classList.add("enter"); }
     });
+    var now = document.getElementById(tab.getAttribute("aria-controls"));
+    tabs.forEach(function (t) { var a = document.getElementById(t.getAttribute("aria-controls")), run = sizing.get(a); if (run) { run.cancel(); sizing.delete(a); } });
+    resize(now, was, now.offsetHeight);
     if (focus) tab.focus();
   }
   tabs.forEach(function (t, i) {
@@ -1269,7 +1310,7 @@ if (window.top !== window.self) { document.documentElement.textContent = ""; thr
       { src: "snap-1.jpg", alt: "Me under green light in a skeleton tee and beret", filter: "saturate(1.05) contrast(1.05)" },
       { src: "snap-2.jpg", alt: "Me in a varsity jacket", filter: "brightness(1.1) saturate(1.05) contrast(1.08)" }
     ];
-    var idx = 0;
+    var idx = 0, ghost = null;
     var dots = slides.map(function (_, i) {
       var d = document.createElement("button");
       d.type = "button"; d.className = "dot";
@@ -1279,13 +1320,19 @@ if (window.top !== window.self) { document.documentElement.textContent = ""; thr
       return d;
     });
     function show(i) {
+      if (i === idx) return;
       idx = i;
+      if (ghost) ghost.remove();
+      var g = ghost = reduce || !img.animate || !img.decode ? null : img.cloneNode();
+      if (g) { g.removeAttribute("id"); g.alt = ""; g.className = "oldpic"; g.decoding = "sync"; g.src = img.currentSrc || img.src; btn.appendChild(g); }
       var s = slides[i];
       if (s.webp) { source.setAttribute("srcset", s.webp); source.setAttribute("type", "image/webp"); }
       else { source.removeAttribute("srcset"); source.removeAttribute("type"); }
       img.src = s.src; img.alt = s.alt;
       img.style.setProperty("--pf", s.filter);
       dots.forEach(function (d, j) { d.setAttribute("aria-current", j === i); });
+      function fade() { if (ghost === g) g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: "ease", fill: "forwards" }).onfinish = function () { g.remove(); if (ghost === g) ghost = null; }; }
+      if (g) img.decode().then(fade, fade);
     }
     btn.addEventListener("click", function () { show((idx + 1) % slides.length); });
     dots[0].setAttribute("aria-current", "true");
@@ -1294,12 +1341,13 @@ if (window.top !== window.self) { document.documentElement.textContent = ""; thr
   /* Copy email */
   (function () {
     var addr = $("#addr"), toast = $("#toast"), btn = $("#copy"), use = $("use", btn), label = $("span", btn), t = 0;
-    function reset() { toast.textContent = ""; use.setAttribute("href", "#i-copy"); label.textContent = "Copy email"; }
+    function pop() { var i = $("svg", btn); if (!reduce && i.animate) i.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: EASE }); }
+    function reset() { if (use.getAttribute("href") === "#i-check") pop(); toast.textContent = ""; use.setAttribute("href", "#i-copy"); label.textContent = "Copy email"; }
     function say(m, ok) {
       clearTimeout(t);
       toast.textContent = m;
       toast.classList.toggle("sr", !!ok);
-      if (ok) { use.setAttribute("href", "#i-check"); label.textContent = "Copied"; }
+      if (ok) { pop(); use.setAttribute("href", "#i-check"); label.textContent = "Copied"; }
       t = setTimeout(reset, 2400);
     }
     function fallback() { var r = document.createRange(); r.selectNodeContents(addr); var s = getSelection(); s.removeAllRanges(); s.addRange(r); say("Selected. Press Ctrl+C or ⌘C to copy."); }
